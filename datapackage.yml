@@ -355,3 +355,7 @@ sources:
   title: Wikidata SPARQL endpoint
 title: 'Comprehensive country codes: ISO 3166, ITU, ISO 4217 currency codes and many
   more'
+upkeep:
+  mode: living
+  refresh: annual
+  workflow: .github/workflows/actions.yml

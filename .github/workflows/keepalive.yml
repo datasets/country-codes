@@ -1,0 +1,30 @@
+# Keepalive for a living dataset (Commons dataset standard, rule 7).
+# GitHub disables scheduled workflows in a public repo after 60 days without a
+# commit, so a refresh job that commits only when the data changes switches
+# itself off silently. Once a month this re-enables the repo's workflows through
+# the GitHub API, which restarts the 60-day clock without a commit in the data
+# history. Workflows someone disabled by hand stay disabled.
+# Template: https://github.com/datasets/datapressr/blob/main/templates/commons-dataset/.github/workflows/keepalive.yml
+# A frozen dataset deletes this file.
+name: keepalive
+on:
+  schedule:
+    - cron: "41 4 3 * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Re-enable this repo's workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows" \
+            --jq '.workflows[] | select(.path | startswith(".github/workflows/")) | select(.state != "disabled_manually") | "\(.id) \(.path)"' |
+          while read -r id path; do
+            gh api --silent -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$id/enable"
+            echo "enabled $path"
+          done
