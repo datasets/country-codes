@@ -51,6 +51,10 @@ jobs:
         source venv/bin/activate  
         make clean          
 
+    # The gate reads datapackage.yml through the runner's python3, which needs PyYAML (the build's venv is not active here).
+    - name: Install PyYAML for the data gate
+      run: python3 -m pip install pyyaml
+
     # Fail closed: a failure here turns the run red and nothing is committed.
     - uses: datasets/datapressr/.github/actions/data-gate@main
 
