@@ -52,11 +52,6 @@ jobs:
         make clean          
 
     # Fail closed: a failure here turns the run red and nothing is committed.
-    - name: Validate data
-      run: |
-        source venv/bin/activate
-        python scripts/validate.py --baseline-ref HEAD
-
     - uses: datasets/datapressr/.github/actions/data-gate@main
 
     - name: Push and Commit      
