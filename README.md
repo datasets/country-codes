@@ -26,7 +26,7 @@ Column definitions and types are in `datapackage.yml`. Provided as a [Tabular Da
   ```
 
   `ISO4217-currency_numeric_code` keeps its leading zeros (for example `008`), so read it as text too.
-* **Some empty cells are not empty.** Where Statoids has no code, the cell holds a single non-breaking space (U+00A0) instead of nothing. This happens in `FIFA`, `Dial`, `MARC`, `FIPS`, `WMO`, `ITU`, `IOC` and `DS`; a few other cells (for example `Capital`) have stray spaces. Remove them after reading:
+* **Some empty cells are not empty.** Where Statoids has no code, the cell holds a single non-breaking space (U+00A0) instead of nothing. This happens in `Dial`, `MARC`, `FIPS`, `WMO`, `ITU`, `IOC` and `DS`; a few other cells (for example `Capital`) have stray spaces. Remove them after reading:
 
   ```python
   df = df.apply(lambda col: col.str.strip())
@@ -34,7 +34,7 @@ Column definitions and types are in `datapackage.yml`. Provided as a [Tabular Da
 
 * **One cell can hold several values, separated by commas.** For example `Dial` for `DO` is `1-809,1-829,1-849`, `Languages` lists several language codes, and countries with two currencies have two values in each `ISO4217-currency_*` column, in the same order (for example `BT` has `INR,BTN` and `356,064`). Use `.str.split(",")` to separate them.
 * **Not every column is filled for every row.** The `UNTERM ...` columns are empty for many territories and for some countries (for example `AQ`, `HK` and `CI`). `EDGAR` is matched by country name, so it is empty where the SEC name differs (for example `CA` and `US`). The region columns are empty for Antarctica (`AQ`). The optional UN groupings (`Least Developed Countries (LDC)`, `Land Locked Developing Countries (LLDC)`, `Small Island Developing States (SIDS)`) are empty unless the country is in that group.
-* **A few `FIFA` values are not 3-letter codes** (for example `1` for `GB` and `ROS3` for `AQ`). The pipeline leaves a value as it is when neither it nor the country's ISO alpha-3 code is on the FIFA list. Check this column before relying on it.
+* **`FIFA` holds one 3-letter code, or is empty.** The exception is `GB`, which has four FIFA members: `ENG,NIR,SCO,WAL`. Some codes are for territories that are not FIFA members (for example `GLP` for Guadeloupe); they come from Statoids. Antarctica (`AQ`) has no FIFA code.
 * **`wikidata_id` is a full URL**, for example `https://www.wikidata.org/wiki/Q889`, not just the `Q` number.
 * Only ISO 3166-1 entries have a row. Kosovo (`XK`), for example, has none.
 

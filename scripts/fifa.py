@@ -87,7 +87,9 @@ def run():
     warned = 0
     for row in rows:
         current = row['FIFA'].strip()
-        if current in valid:
+        row['FIFA'] = current
+        # GB has several member codes: ENG,NIR,SCO,WAL
+        if current in valid or (',' in current and set(current.split(',')) <= valid):
             continue
 
         iso3 = row['ISO3166-1-Alpha-3'].strip()

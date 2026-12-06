@@ -7,3 +7,5 @@ selenium==4.25.0
 csvkit==2.0.1
 frictionless==5.19.0
 urllib3==2.2.3
+PyYAML>=5.3
+

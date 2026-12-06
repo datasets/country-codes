@@ -3,6 +3,7 @@
 import json
 import codecs
 import collections
+import copy
 import urllib.request
 
 from lxml import html
@@ -137,6 +138,22 @@ def process_statoids_row(tr):
     return row
 
 
+def cell_text(td):
+    """Text of a table cell without its footnote markers.
+
+    Statoids marks footnotes with links such as ROS<a href="#note3">3</a>;
+    text_content() would keep the marker and give 'ROS3'. Drop those links
+    (keeping any text after them) and trim the trailing space they leave.
+    """
+    notes = td.xpath('.//a[starts-with(@href, "#note")]')
+    if not notes:
+        return td.text_content()
+    td = copy.deepcopy(td)
+    for a in td.xpath('.//a[starts-with(@href, "#note")]'):
+        a.drop_tree()
+    return td.text_content().rstrip(' ')
+
+
 statoids_url = "http://www.statoids.com/wab.html"
 print('Fetching other country codes...')
 content = urllib.request.urlopen(statoids_url).read()
@@ -153,16 +170,18 @@ keyed_by = "ISO3166-1-Alpha-3"
 # dict to hold dicts of all table rows
 table_rows = {}
 
-for tr in doc.find_class('e'):
-    row = [td.text_content() for td in tr.iterchildren()]
+for tr in doc.find_class('e') + doc.find_class('o'):
+    row = [cell_text(td) for td in tr.iterchildren()]
     row_dict = collections.OrderedDict(zip(column_names, row))
     row_dict.pop('Entity')
-    table_rows.update({row_dict[alpha2_key]: row_dict})
-
-for tr in doc.find_class('o'):
-    row = [td.text_content() for td in tr.iterchildren()]
-    row_dict = collections.OrderedDict(zip(column_names, row))
-    row_dict.pop('Entity')
+    fifa = row_dict.get('FIFA')
+    if fifa is not None:
+        # Statoids leaves the cell blank (a non-breaking space) for no code.
+        fifa = fifa.strip()
+        if row_dict[alpha2_key] == 'GB' and fifa == '':
+            # Footnote 1: the UK is covered by ENG, NIR, SCO and WAL.
+            fifa = 'ENG,NIR,SCO,WAL'
+        row_dict['FIFA'] = fifa
     table_rows.update({row_dict[alpha2_key]: row_dict})
 
 # iterate through all the table_rows

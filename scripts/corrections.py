@@ -38,7 +38,17 @@ fallback in fifa.py cannot resolve them automatically.
 import csv
 
 CORRECTIONS = [
-    # No entries yet. Add field-specific overrides here as needed.
+    {
+        'match_col': 'ISO3166-1-Alpha-2',
+        'match_val': 'AQ',
+        'field': 'FIFA',
+        'correct_val': '',
+        'reason': 'Statoids gives ROS for Antarctica, with a footnote saying it '
+                  'represents the Ross Dependency, a part of Antarctica. ROS is '
+                  'not a FIFA member code and Antarctica has no FIFA association.',
+        'source': 'https://www.statoids.com/wab.html (FIFA note 3); '
+                  'https://inside.fifa.com/associations',
+    },
     # Example:
     # {
     #     'match_col': 'ISO3166-1-Alpha-2',
