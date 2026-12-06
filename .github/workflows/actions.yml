@@ -57,6 +57,8 @@ jobs:
         source venv/bin/activate
         python scripts/validate.py --baseline-ref HEAD
 
+    - uses: datasets/datapressr/.github/actions/data-gate@main
+
     - name: Push and Commit      
       env:
         CI_COMMIT_NAME: "Automated commit"
