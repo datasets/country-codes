@@ -70,12 +70,16 @@ resources:
     and Wikidata.
   schema:
     fields:
-    - description: "Codes assigned by the F\xE9d\xE9ration Internationale de Football\
+    - constraints:
+        pattern: '[A-Z]{3}(,[A-Z]{3})*'
+      description: "Codes assigned by the F\xE9d\xE9ration Internationale de Football\
         \ Association"
       name: FIFA
       title: FIFA code
       type: string
-    - description: Country code from ITU-T recommendation E.164, sometimes followed
+    - constraints:
+        pattern: '\d+(-\d+)?(,\d+(-\d+)?)*| '
+      description: Country code from ITU-T recommendation E.164, sometimes followed
         by area code
       name: Dial
       title: telephone dialing code
@@ -83,6 +87,8 @@ resources:
     - constraints:
         maxLength: 3
         minLength: 3
+        pattern: '[A-Z]{3}'
+        required: true
         unique: true
       description: Alpha-3 codes from ISO 3166-1 (synonymous with World Bank Codes)
       name: ISO3166-1-Alpha-3
@@ -96,7 +102,10 @@ resources:
       name: is_independent
       title: independent country
       type: string
-    - description: Numeric codes from ISO 3166-1
+    - constraints:
+        pattern: '\d{1,3}'
+        required: true
+      description: Numeric codes from ISO 3166-1
       name: ISO3166-1-numeric
       title: ISO3166-1-numeric
       type: string
@@ -118,6 +127,8 @@ resources:
     - constraints:
         maxLength: 2
         minLength: 2
+        pattern: '[A-Z]{2}'
+        required: true
         unique: true
       description: Alpha-2 codes from ISO 3166-1
       name: ISO3166-1-Alpha-2
@@ -310,7 +321,9 @@ resources:
       name: Geoname ID
       title: Geoname ID
       type: integer
-    - description: Country's customary English short name (CLDR)
+    - constraints:
+        required: true
+      description: Country's customary English short name (CLDR)
       name: CLDR display name
       title: CLDR display name
       type: string
@@ -359,3 +372,7 @@ upkeep:
   mode: living
   refresh: annual
   workflow: .github/workflows/actions.yml
+  gate:
+    key: ISO3166-1-Alpha-2
+    minRatio: 0.9
+    minRows: 240
