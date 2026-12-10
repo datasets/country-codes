@@ -32,7 +32,7 @@ Column definitions and types are in `datapackage.yml`. Provided as a [Tabular Da
   df = df.apply(lambda col: col.str.strip())
   ```
 
-* **One cell can hold several values, separated by commas.** For example `Dial` for `DO` is `1-809,1-829,1-849`, `Languages` lists several language codes, and countries with two currencies have two values in each `ISO4217-currency_*` column, in the same order (for example `BT` has `INR,BTN` and `356,064`). Use `.str.split(",")` to separate them.
+* **One cell can hold several values, separated by commas.** For example `Dial` for `DO` is `1-809,1-829,1-849`, `Languages` lists several language codes, and countries with two currencies have two values in each `ISO4217-currency_*` column, in the same order (for example `BT` has `INR,BTN` and `356,064`). Use `.str.split(",")` to separate them. Multiple Statoids codes separated by HTML line breaks remain comma-separated strings: for example `PS` has `GAUL` = `91,267`, `MARC` = `gz,wj` and `FIPS` = `GZ,WE`. `GAUL` is a string field, not a single integer.
 * **Not every column is filled for every row.** The `UNTERM ...` columns are empty for many territories and for some countries (for example `AQ`, `HK` and `CI`). `EDGAR` is matched by country name, so it is empty where the SEC name differs (for example `CA` and `US`). The region columns are empty for Antarctica (`AQ`). The optional UN groupings (`Least Developed Countries (LDC)`, `Land Locked Developing Countries (LLDC)`, `Small Island Developing States (SIDS)`) are empty unless the country is in that group.
 * **`FIFA` holds one 3-letter code, or is empty.** The exception is `GB`, which has four FIFA members: `ENG,NIR,SCO,WAL`. Some codes are for territories that are not FIFA members (for example `GLP` for Guadeloupe); they come from Statoids. Antarctica (`AQ`) has no FIFA code.
 * **`wikidata_id` is a full URL**, for example `https://www.wikidata.org/wiki/Q889`, not just the `Q` number.
@@ -116,3 +116,7 @@ What was checked, and what could not be established:
 We could not establish whether the unclear sources allow republishing or commercial use. Before using this file in a public or commercial product, check the terms of the sources marked restricted or unclear.
 
 The maintainers place only their own work (the scripts, and the selection and arrangement of the data) under the [Public Domain Dedication and License (PDDL)](https://opendatacommons.org/licenses/pddl/1.0/). This does not cover the data taken from the sources and does not remove the UN restriction. See also [ATTRIBUTION.txt](ATTRIBUTION.txt).
+
+## Code-boundary correction, 10 December 2026
+
+The Statoids parser now preserves line breaks between separate codes instead of joining them into one code. Five cells in the published CSV were corrected: the three `PS` examples above, `RS` FIPS (`RI,KV`) and `SJ` FIPS (`SV,JN`). The Dominican Republic’s published dial codes were already comma-separated; the parser now preserves their boundaries before cleanup too. Country records, names, status, schema types and every other value remain unchanged. The source HTML, checksum and per-cell comparison are retained in `archive/statoids-boundary-repair.json`; MARC `gz` and `wj` are also listed separately by the [Library of Congress](https://www.loc.gov/marc/countries/countries_code.html).

@@ -33,6 +33,9 @@ jobs:
         pip install --upgrade pip
         pip install -r scripts/requirements.txt
 
+    - name: Check Statoids code boundaries
+      run: venv/bin/python scripts/test_statoids.py
+
     - name: Install Xvfb and dependencies
       run: |
         sudo apt-get update

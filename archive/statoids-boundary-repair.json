@@ -1,0 +1,62 @@
+{
+  "source": "https://www.statoids.com/wab.html",
+  "retrieved": "2026-12-10",
+  "sha256": "c0901d132bfb707bd017366a575927492b26859065086de0eecd343738136a4d",
+  "archive": "statoids-2026-12-10.html",
+  "parser_boundary_cells": {
+    "DO": {
+      "Dial": "1-809,1-829,1-849"
+    },
+    "RS": {
+      "FIPS": "RI,KV"
+    },
+    "SJ": {
+      "FIPS": "SV,JN"
+    },
+    "PS": {
+      "FIPS": "GZ,WE",
+      "GAUL": "91,267",
+      "MARC": "gz,wj"
+    }
+  },
+  "published_csv_changes": [
+    {
+      "country_code": "RS",
+      "field": "FIPS",
+      "before": "RIKV",
+      "after": "RI,KV"
+    },
+    {
+      "country_code": "PS",
+      "field": "FIPS",
+      "before": "GZWE",
+      "after": "GZ,WE"
+    },
+    {
+      "country_code": "PS",
+      "field": "GAUL",
+      "before": "91267",
+      "after": "91,267"
+    },
+    {
+      "country_code": "PS",
+      "field": "MARC",
+      "before": "gzwj",
+      "after": "gz,wj"
+    },
+    {
+      "country_code": "SJ",
+      "field": "FIPS",
+      "before": "SVJN",
+      "after": "SV,JN"
+    }
+  ],
+  "unchanged_published_dial": "DO already has 1-809,1-829,1-849 from cleanup.py",
+  "marc_corroboration": {
+    "source": "https://www.loc.gov/marc/countries/countries_code.html",
+    "checked": "2026-12-10",
+    "gz": "Gaza Strip",
+    "wj": "West Bank of the Jordan River"
+  },
+  "source_terms": "Existing provider; no explicit open licence identified. Source HTML retained as repair evidence; no new source or country classification introduced."
+}

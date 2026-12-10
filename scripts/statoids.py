@@ -139,19 +139,24 @@ def process_statoids_row(tr):
 
 
 def cell_text(td):
-    """Text of a table cell without its footnote markers.
+    """Text of a cell, retaining comma-separated code boundaries and no footnotes.
 
     Statoids marks footnotes with links such as ROS<a href="#note3">3</a>;
     text_content() would keep the marker and give 'ROS3'. Drop those links
     (keeping any text after them) and trim the trailing space they leave.
     """
     notes = td.xpath('.//a[starts-with(@href, "#note")]')
-    if not notes:
+    breaks = td.xpath('.//br')
+    if not notes and not breaks:
         return td.text_content()
     td = copy.deepcopy(td)
     for a in td.xpath('.//a[starts-with(@href, "#note")]'):
         a.drop_tree()
-    return td.text_content().rstrip(' ')
+    # text_content() drops <br> boundaries: GZ<br>WE must not become GZWE.
+    for br in td.xpath('.//br'):
+        br.tail = "," + (br.tail or "")
+    text = td.text_content()
+    return text.rstrip(' ') if notes else text
 
 
 statoids_url = "http://www.statoids.com/wab.html"
