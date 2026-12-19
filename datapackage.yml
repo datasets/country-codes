@@ -340,7 +340,7 @@ resources:
       title: Wikidata ID
       type: string
     - description: Currency symbol for each currency in ISO4217-currency_alphabetic_code,
-        comma-separated in the same order (CLDR short English symbol, e.g. $, €, kr; the
+        comma-separated in the same order (CLDR narrow English symbol, e.g. $, €, kr; the
         code stands in where one of two currencies has no symbol; empty where CLDR has none)
       name: currency_symbol
       title: Currency symbol
@@ -349,8 +349,8 @@ resources:
       name: timezones
       title: Time zones
       type: string
-    - description: Distinct UTC offsets the country's time zones use in mid-January and
-        mid-July of the build year, so daylight saving time is included, space-separated
+    - description: Distinct UTC offsets the country's time zones use over the 12 months
+        after the build (checked weekly), so daylight saving time is included, space-separated
         (e.g. UTC+01:00 UTC+02:00)
       name: utc_offsets
       title: UTC offsets

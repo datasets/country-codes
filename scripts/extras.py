@@ -7,14 +7,15 @@ Add currency symbol and time zone columns to data/country-codes.csv (last step o
                    Countries with two currencies get two symbols, comma-separated, in the same order
                    (the code stands in where one of the two has no symbol).
   timezones        IANA time zones for the country (tz database zone.tab), space-separated.
-  utc_offsets      Distinct UTC offsets those zones use in mid-January and mid-July of the
-                   current year, so daylight saving time is included (e.g. "UTC-05:00 UTC-04:00").
+  utc_offsets      Distinct UTC offsets those zones use over the 12 months after the build, sampled
+                   weekly, so daylight saving time is included (e.g. "UTC-05:00 UTC-04:00").
 """
 import csv
 import json
 import os
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+import zoneinfo
 from zoneinfo import ZoneInfo
 
 import tzdata
@@ -53,8 +54,10 @@ def fmt(offset):
 def run():
     symbols = currency_symbols()
     zones = zones_by_country()
-    year = datetime.now(timezone.utc).year
-    moments = [datetime(year, 1, 15, 12, tzinfo=timezone.utc), datetime(year, 7, 15, 12, tzinfo=timezone.utc)]
+    # Read zone rules from the pip tzdata package only, the same release as zone.tab, not the system's copy
+    zoneinfo.reset_tzpath([])
+    now = datetime.now(timezone.utc).replace(hour=12, minute=0, second=0, microsecond=0)
+    moments = [now + timedelta(days=7 * i) for i in range(53)]
 
     with open(PATH, newline='', encoding='utf-8') as f:
         reader = csv.DictReader(f)
