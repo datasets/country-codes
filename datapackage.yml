@@ -339,6 +339,22 @@ resources:
       name: wikidata_id
       title: Wikidata ID
       type: string
+    - description: Currency symbol for each currency in ISO4217-currency_alphabetic_code,
+        comma-separated in the same order (CLDR short English symbol, e.g. $, €, kr; the
+        code stands in where one of two currencies has no symbol; empty where CLDR has none)
+      name: currency_symbol
+      title: Currency symbol
+      type: string
+    - description: IANA time zones for the country (tz database zone.tab), space-separated
+      name: timezones
+      title: Time zones
+      type: string
+    - description: Distinct UTC offsets the country's time zones use in mid-January and
+        mid-July of the build year, so daylight saving time is included, space-separated
+        (e.g. UTC+01:00 UTC+02:00)
+      name: utc_offsets
+      title: UTC offsets
+      type: string
 sources:
 - name: United Nations Protocol and Liaison Service
   path: https://www.un.org/dgacm/sites/www.un.org.dgacm/files/Documents_Protocol/unterm-efsrca.xlsx

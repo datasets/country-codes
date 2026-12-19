@@ -59,6 +59,7 @@ data/country-codes.csv: data/country-codes.json data/geoname.csv data/cldr.csv d
 	python3 scripts/fifa.py
 	python3 scripts/cleanup.py
 	python3 scripts/corrections.py
+	python3 scripts/extras.py
 
 clean:
 	# Delete all .csv files except 'country-codes.csv'

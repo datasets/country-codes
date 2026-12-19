@@ -9,3 +9,4 @@ frictionless==5.19.0
 urllib3==2.2.3
 PyYAML>=5.3
 
+tzdata>=2025.2

@@ -2,7 +2,7 @@
 
 # Country codes
 
-Codes and names for every country and territory that has an ISO 3166-1 entry, in one CSV file. It combines the ISO 3166 alpha-2, alpha-3 and numeric codes with other code systems (ITU, FIPS, IOC, FIFA, WMO and more), telephone dialling codes, ISO 4217 currency codes, UN M49 region groupings, country names in six languages, and identifiers from GeoNames, the SEC (EDGAR) and Wikidata.
+Codes and names for every country and territory that has an ISO 3166-1 entry, in one CSV file. It combines the ISO 3166 alpha-2, alpha-3 and numeric codes with other code systems (ITU, FIPS, IOC, FIFA, WMO and more), telephone dialling codes, ISO 4217 currency codes, UN M49 region groupings, country names in six languages, identifiers from GeoNames, the SEC (EDGAR) and Wikidata, currency symbols and time zones.
 
 Column definitions and types are in `datapackage.yml`. Provided as a [Tabular Data Package](https://specs.frictionlessdata.io/tabular-data-package): [view datapackage](https://raw.githubusercontent.com/datasets/country-codes/refs/heads/main/datapackage.yml).
 
@@ -36,6 +36,7 @@ Column definitions and types are in `datapackage.yml`. Provided as a [Tabular Da
 * **Not every column is filled for every row.** The `UNTERM ...` columns are empty for many territories and for some countries (for example `AQ`, `HK` and `CI`). `EDGAR` is matched by country name, so it is empty where the SEC name differs (for example `CA` and `US`). The region columns are empty for Antarctica (`AQ`). The optional UN groupings (`Least Developed Countries (LDC)`, `Land Locked Developing Countries (LLDC)`, `Small Island Developing States (SIDS)`) are empty unless the country is in that group.
 * **`FIFA` holds one 3-letter code, or is empty.** The exception is `GB`, which has four FIFA members: `ENG,NIR,SCO,WAL`. Some codes are for territories that are not FIFA members (for example `GLP` for Guadeloupe); they come from Statoids. Antarctica (`AQ`) has no FIFA code.
 * **`wikidata_id` is a full URL**, for example `https://www.wikidata.org/wiki/Q889`, not just the `Q` number.
+* **`currency_symbol`, `timezones` and `utc_offsets` hold lists.** `currency_symbol` gives the symbol for each currency in `ISO4217-currency_alphabetic_code`, in the same order and comma-separated (for example `PAB,$` for Panama: CLDR has no symbol for the balboa, so its code stands in); it is CLDR's short English symbol, so `$` serves several dollars, and it is empty where CLDR gives no symbol other than the code. `timezones` lists the country's IANA time zones, space-separated (for example `Europe/Paris`). `utc_offsets` lists the distinct offsets from UTC those zones use in mid-January and mid-July of the year the file was built, so it includes daylight saving time (France: `UTC+01:00 UTC+02:00`). Bouvet Island and Heard Island have no time zone.
 * Only ISO 3166-1 entries have a row. Kosovo (`XK`), for example, has none.
 
 ## Data sources
@@ -54,6 +55,8 @@ The licence column says what we found about reuse; see [License](#license) for w
 | [Unicode CLDR](https://raw.githubusercontent.com/unicode-org/cldr-json/refs/heads/main/cldr-json/cldr-localenames-full/main/en/territories.json) | `CLDR display name` | [Unicode License v3](https://www.unicode.org/license.txt). The copyright and permission notice must travel with the data; it is in [ATTRIBUTION.txt](ATTRIBUTION.txt). |
 | [SEC EDGAR](https://www.sec.gov/submit-filings/filer-support-resources/edgar-state-country-codes) | `EDGAR` | Free to copy and share. The SEC [asks for a citation](https://www.sec.gov/privacy.htm) but does not require one. |
 | [Wikidata](https://query.wikidata.org/sparql) | `wikidata_id` | [CC0](https://www.wikidata.org/wiki/Wikidata:Licensing) (public domain). |
+| [Unicode CLDR currencies](https://raw.githubusercontent.com/unicode-org/cldr-json/refs/heads/main/cldr-json/cldr-numbers-full/main/en/currencies.json) | `currency_symbol` | [Unicode License v3](https://www.unicode.org/license.txt), as for the CLDR names. |
+| [IANA time zone database](https://www.iana.org/time-zones) (`zone.tab`, through the Python `tzdata` package) | `timezones`, `utc_offsets` | Public domain. |
 
 Notes on the sources:
 
@@ -102,7 +105,7 @@ A GitHub workflow (`.github/workflows/actions.yml`) runs the same steps with Xvf
 This file combines data from several sources whose terms differ. Where they are clear, they are given in the table above. In short:
 
 * **Restricted:** the `UNTERM ...` columns. The UN terms quoted above allow personal, non-commercial use and give no right to redistribute or to create derivative works. The file is compiled from these names and redistributes them.
-* **Clear, with credit or a notice:** GeoNames (CC BY 4.0, credit required), Unicode CLDR (notice required), SEC EDGAR (citation requested). Wikidata is CC0.
+* **Clear, with credit or a notice:** GeoNames (CC BY 4.0, credit required), Unicode CLDR (notice required), SEC EDGAR (citation requested). Wikidata and the IANA time zone database are public domain.
 * **Licence unclear:** the UN Statistics Division M49 columns, Statoids, SIX Group, FIFA, and ISO's own rights in the codes.
 
 What was checked, and what could not be established:
