@@ -74,17 +74,10 @@ Not endorsed by, or affiliated with, the United Nations, ISO, SIX Group, Statoid
 
 The file is rebuilt from the live sources by running the scripts. You need:
 
-* Python 3 (the workflow uses 3.12) and the packages in `scripts/requirements.txt`, which include [csvkit](https://github.com/wireservice/csvkit) (the `in2csv`, `csvjoin` and `csvcut` tools), Selenium, pandas and Frictionless:
+* Python 3 (the workflow uses 3.12) and the packages in `scripts/requirements.txt`, which include [csvkit](https://github.com/wireservice/csvkit) (the `in2csv`, `csvjoin` and `csvcut` tools), lxml, pandas and Frictionless:
 
   ```
   pip install -r scripts/requirements.txt
-  ```
-
-* Google Chrome. The EDGAR step (`scripts/edgar.py`) drives it through Selenium because the SEC site refuses plain downloads. On a server without a display, also install Xvfb and start it first:
-
-  ```
-  Xvfb :99 -screen 0 1024x768x24 &
-  export DISPLAY=:99
   ```
 
 * `curl` for the Wikidata step, and the `en_US.UTF-8` locale for the row sorting in `scripts/reorder_rows.py`.

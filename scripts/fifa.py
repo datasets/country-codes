@@ -67,7 +67,7 @@ CSV_PATH = 'data/country-codes.csv'
 def fetch_valid_codes() -> set:
     req = urllib.request.Request(
         INDEX_URL,
-        headers={'User-Agent': 'Mozilla/5.0 (compatible; country-codes-bot/1.0)'},
+        headers={'User-Agent': 'datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)'},
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
         html = resp.read().decode('utf-8', errors='replace')

@@ -1,49 +1,39 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
+"""Save the SEC's list of country codes (EDGAR) to a CSV file."""
 
 import csv
+import urllib.request
+
+from lxml import html
+
 import config
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.chrome.options import Options
 
-chrome_options = Options()
-chrome_options.add_argument("--no-sandbox")
-chrome_options.add_argument("--disable-dev-shm-usage")
+# The SEC accepts scripts that name themselves and give a contact address:
+# https://www.sec.gov/os/accessing-edgar-data
+SEC_USER_AGENT = 'DataHub Research hello@datahub.io'
 
-driver = webdriver.Chrome(options=chrome_options)
 
 def run():
-    driver.get(config.EDGAR_URL)
-    table = driver.find_element(By.TAG_NAME, 'table')
-    rows = table.find_elements(By.TAG_NAME, 'tr')
+    req = urllib.request.Request(config.EDGAR_URL, headers={'User-Agent': SEC_USER_AGENT})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        page = html.fromstring(resp.read().decode('utf-8'))
 
     data = []
-    start_recording = False  # To start recording rows when "B2, AFGHANISTAN" is found
+    for row in page.xpath('(//table)[1]//tr'):
+        cells = [' '.join(td.text_content().split()) for td in row.xpath('./td')]
+        # US states come first; the countries start at Afghanistan
+        if len(cells) > 1 and (data or cells[:2] == ['B2', 'AFGHANISTAN']):
+            data.append(cells[:2])
 
-    for row in rows[1:]:
-        cells = row.find_elements(By.TAG_NAME, 'td')
-        
-        if len(cells) > 1:
-            edgar_code = cells[0].text.strip()
-            name = cells[1].text.strip()
+    if len(data) < 200:
+        raise SystemExit(f'EDGAR: only {len(data)} countries found; has the SEC page changed?')
 
-            # Check if we are at the row where "B2, AFGHANISTAN" appears
-            if edgar_code == "B2" and name == "AFGHANISTAN":
-                start_recording = True
-
-            # Start appending rows only after "B2, AFGHANISTAN"
-            if start_recording:
-                data.append([edgar_code, name])
-
-    driver.quit()
-
-    # Save the filtered data to a CSV file
     with open(config.EDGAR_FILE_NAME, 'w', newline='', encoding='utf-8') as csv_file:
         csv_writer = csv.writer(csv_file, lineterminator='\n')
         csv_writer.writerow(config.EDGAR_HEADERS)
-
         csv_writer.writerows(data)
+
 
 if __name__ == '__main__':
     run()

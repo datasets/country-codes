@@ -68,7 +68,7 @@ UNTERM_EFSRCA_URL = 'https://www.un.org/dgacm/sites/www.un.org.dgacm/files/Docum
 
 # 
 CONFIG_HEADERS = {
-    'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
+    'User-Agent': 'datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)'
 }
 
 UNTERM_FILE_NAME = 'unterm-efsrca.xlsx' 
