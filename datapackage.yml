@@ -387,7 +387,7 @@ title: 'Country Codes: ISO, UN, Dialling and Currency Codes for Every Country'
 views:
 - name: independent-by-region
   title: Only 195 of the 249 countries and territories with an ISO code are independent states
-  description: Countries and territories with an ISO 3166 code, by UN region. Antarctica, which has no UN region, is left out.
+  description: Countries and territories with an ISO 3166 code, by UN region. The independent states are the 193 UN members, the Holy See and Taiwan; Palestine and Western Sahara are counted under other. Antarctica has no UN region and is left out.
   resources:
   - country-codes
   specType: vega-lite
