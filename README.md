@@ -60,7 +60,7 @@ The licence column says what we found about reuse; see [License](#license) for w
 
 Notes on the sources:
 
-* The UN short names, M49 codes and region groupings come from the M49 lists, which the UN Statistics Division bases on UNTERM. They are the UN's short forms, not ISO 3166 names. Two English names in our copy are not the UN's: `Ivory Coast` for `CI`, where the UN has `Côte d’Ivoire`, and `Falkland Islands` for `FK`, where it has `Falkland Islands (Malvinas)`.
+* The UN short names, M49 codes and region groupings come from the M49 lists, which the UN Statistics Division bases on UNTERM. They are the UN's short forms, not ISO 3166 names. Two English names in our copy are not the UN's (two more are out of date, see below): `Ivory Coast` for `CI`, where the UN has `Côte d’Ivoire`, and `Falkland Islands` for `FK`, where it has `Falkland Islands (Malvinas)`.
 * `CLDR display name` is the customary English short name from CLDR, for example `South Korea`. The ISO 4217 country names are in capitals, as SIX publishes them.
 * The UN names, regions and groupings come from a copy of the M49 lists kept in `tmp/`, not from a fresh download, so a change at the UN reaches this file only when that copy is replaced. In December 2026 the regions and groupings matched the UN's page; it had since changed the English names of Nauru (now `Naoero`) and the Netherlands (now `Netherlands (Kingdom of the)`).
 * `is_independent` is Statoids' view. Its 195 independent states are the 193 UN members plus the Holy See and Taiwan. It lists Palestine and Western Sahara as `In contention`, though most countries recognise Palestine as a state.
