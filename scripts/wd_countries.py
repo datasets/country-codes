@@ -7,7 +7,7 @@ def run():
     """
     Retrieving Wikidata IDs by ISO-code and updating the country-codes CSV file.
     """
-    wd_countries = pd.read_csv('data/wd_countries.csv')
+    wd_countries = pd.read_csv('data/wd_countries.csv', keep_default_na=False)  # 'NA' is Namibia
     country_codes = pd.read_csv('data/country-codes.csv', keep_default_na=False)
 
     wd_countries = wd_countries.drop_duplicates(subset=['iso2_code'], keep='first')

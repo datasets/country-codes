@@ -443,7 +443,7 @@ views:
         title: Number
 upkeep:
   mode: living
-  refresh: annual
+  refresh: monthly
   workflow: .github/workflows/actions.yml
   gate:
     key: ISO3166-1-Alpha-2
