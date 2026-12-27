@@ -386,6 +386,76 @@ sources:
   title: Wikidata SPARQL endpoint
 title: 'Country Codes: ISO, UN, Dialling and Currency Codes for Every Country'
 views:
+- name: shared-currencies
+  title: The euro is the money of 36 countries and territories, the US dollar of 19
+  description: Countries and territories that use each currency, for the eight most widely shared. Places with two currencies, such as Panama, count for both. Territories such as Guam and Martinique are counted separately.
+  resources:
+  - country-codes
+  specType: vega-lite
+  spec:
+    width: container
+    height: 320
+    transform:
+    - filter: isValid(datum['ISO4217-currency_alphabetic_code']) && datum['ISO4217-currency_alphabetic_code'] != ''
+    - calculate: split(datum['ISO4217-currency_alphabetic_code'], ',')
+      as: code
+    - flatten:
+      - code
+    - aggregate:
+      - op: count
+        as: places
+      groupby:
+      - code
+    - calculate: "({EUR: 'Euro', USD: 'US dollar', XCD: 'East Caribbean dollar', AUD: 'Australian dollar', XOF: 'West African franc', XAF: 'Central African franc', NZD: 'New Zealand dollar', GBP: 'British pound'})[datum.code]"
+      as: currency
+    - filter: isValid(datum.currency)
+    encoding:
+      y:
+        field: currency
+        type: nominal
+        sort:
+          field: places
+          op: max
+          order: descending
+        axis:
+          title: null
+          labelFontSize: 12
+          labelLimit: 400
+          ticks: false
+          domain: false
+      x:
+        field: places
+        type: quantitative
+        axis: null
+        scale:
+          domain: [0, 40]
+          nice: false
+    layer:
+    - mark:
+        type: bar
+      encoding:
+        color:
+          condition:
+            test: datum.code == 'EUR' || datum.code == 'USD'
+            value: '#f58518'
+          value: '#111827'
+        tooltip:
+        - field: currency
+          type: nominal
+          title: Currency
+        - field: places
+          type: quantitative
+          title: Countries and territories
+    - mark:
+        type: text
+        align: left
+        dx: 5
+        fontSize: 12
+        color: '#374151'
+      encoding:
+        text:
+          field: places
+          type: quantitative
 - name: independent-by-region
   title: Only 195 of the 249 countries and territories with an ISO code are independent states
   description: Countries and territories with an ISO 3166 code, by UN region. The independent states are the 193 UN members, the Holy See and Taiwan; Palestine and Western Sahara are counted under other. Antarctica has no UN region and is left out.
