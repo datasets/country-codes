@@ -29,7 +29,8 @@ licenses:
     from the Unicode CLDR. The copyright and permission notice must travel with the
     data; it is in ATTRIBUTION.txt.
 name: country-codes
-description: Only 195 of the 249 countries and territories with an ISO code are independent
+description: CH is Switzerland in the ISO country codes but China in the US government's
+  FIPS codes. Only 195 of the 249 countries and territories with an ISO code are independent
   states; the rest are places such as Greenland, Puerto Rico and Gibraltar. One row
   for each, with its ISO, UN, dialling, currency and other codes, and its name in
   six languages.
