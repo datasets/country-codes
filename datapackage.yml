@@ -428,7 +428,7 @@ views:
         type: quantitative
         axis: null
         scale:
-          domain: [0, 40]
+          domain: [0, 46]
           nice: false
     layer:
     - mark:
