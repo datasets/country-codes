@@ -2,7 +2,7 @@
 
 # Country codes
 
-CH is Switzerland in the ISO country codes but China in the US government's FIPS codes. This file puts the codes for every country and territory with an ISO 3166-1 entry side by side. It combines the ISO 3166 alpha-2, alpha-3 and numeric codes with other code systems (ITU, FIPS, IOC, FIFA, WMO and more), telephone dialling codes, ISO 4217 currency codes, UN M49 region groupings, country names in six languages, identifiers from GeoNames, the SEC (EDGAR) and Wikidata, currency symbols and time zones.
+One row for each of the 249 countries and territories on the ISO 3166-1 list, with all its codes side by side: ISO alpha-2, alpha-3 and numeric codes, other code systems (ITU, FIPS, IOC, FIFA, WMO and more), telephone dialling codes, ISO 4217 currency codes, UN M49 region groupings, country names in six languages, identifiers from GeoNames, the SEC (EDGAR) and Wikidata, currency symbols and time zones. Mixing systems up is easy: CH is Switzerland in the ISO codes but China in the US government's FIPS codes.
 
 Column definitions and types are in `datapackage.yml`. Provided as a [Tabular Data Package](https://specs.frictionlessdata.io/tabular-data-package): [view datapackage](https://raw.githubusercontent.com/datasets/country-codes/refs/heads/main/datapackage.yml).
 

@@ -29,11 +29,7 @@ licenses:
     from the Unicode CLDR. The copyright and permission notice must travel with the
     data; it is in ATTRIBUTION.txt.
 name: country-codes
-description: CH is Switzerland in the ISO country codes but China in the US government's
-  FIPS codes. Only 195 of the 249 countries and territories with an ISO code are independent
-  states; the rest are places such as Greenland, Puerto Rico and Gibraltar. One row
-  for each, with its ISO, UN, dialling, currency and other codes, and its name in
-  six languages.
+description: "All the codes for each country in one CSV: ISO alpha-2, alpha-3 and numeric, telephone dialling codes, currency, FIPS, ITU, IOC and FIFA codes, and names in six languages. 249 countries and territories. Check which code you have: CH is Switzerland to ISO but China in the US government's FIPS codes."
 related:
 - formats:
   - CSV
@@ -384,7 +380,7 @@ sources:
 - name: Wikidata
   path: https://query.wikidata.org/sparql
   title: Wikidata SPARQL endpoint
-title: 'Country Codes: ISO, UN, Dialling and Currency Codes for Every Country'
+title: "Country codes table: ISO, dialling, currency and FIFA codes"
 views:
 - name: shared-currencies
   title: The euro is the money of 36 countries and territories, the US dollar of 19
